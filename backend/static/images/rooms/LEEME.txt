@@ -1,0 +1,40 @@
+# Imágenes de habitaciones (Home)
+
+Coloca aquí las fotos de portada que se muestran en el carrusel del Home.
+
+## Dónde
+`backend/static/images/rooms/`
+
+## Nombres exactos (portada de cada habitación)
+
+| Habitación | Archivo |
+|---|---|
+| 101 — Estándar | `101.jpg` |
+| 102 — Doble | `102.jpg` |
+| 201 — Suite | `201.jpg` |
+| 202 — Familiar | `202.jpg` |
+| 301 — Suite Presidencial | `301.jpg` |
+
+La Home usa **la primera imagen** del arreglo `images` de cada habitación, por eso el nombre del archivo debe coincidir exactamente (`101.jpg`, `102.jpg`, ...).
+
+> Estado actual: las 5 portadas ya están incluidas (fotografías de Pexels,
+> licencia libre). Ver `SOURCES.txt` para los créditos y enlaces originales.
+
+## Especificaciones recomendadas
+- Formato: **JPG** o **WEBP** (también PNG).
+- Tamaño: **1600 × 900 px** (proporción 16:9). Se recortan con `object-cover`.
+- Peso: menos de **5 MB** por imagen.
+- Nombre en minúsculas, sin espacios ni tildes.
+
+## Imágenes adicionales
+Si quieres más fotos por habitación, usa `101-2.jpg`, `101-3.jpg`, etc.
+Esas no aparecen en el Home, pero puedes agregarlas desde el panel de administración
+(la primera de la lista siempre es la portada).
+
+## Si falta una imagen
+La Home no se rompe: muestra un fondo degradado con un icono de cama.
+Al guardar los archivos, recarga la página con `Ctrl + F5` para evitar caché.
+
+## Para el paquete USB
+Vuelve a ejecutar `empaquetar_para_usb.sh` desde la raíz del proyecto para que
+estas imágenes se copien a `Hotel_ADSO_Portable/backend/static/images/rooms/`.

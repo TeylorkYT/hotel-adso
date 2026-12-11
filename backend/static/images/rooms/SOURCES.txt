@@ -1,0 +1,16 @@
+# Créditos de las fotografías
+
+Las imágenes actuales provienen de **Pexels** y se usan bajo la
+[Licencia de Pexels](https://www.pexels.com/license/):
+uso gratuito, incluido comercial, sin atribución obligatoria.
+
+| Archivo | Foto original |
+|---|---|
+| `101.jpg` | https://www.pexels.com/photo/luxury-hotel-room-with-twin-beds-and-artwork-34955133/ |
+| `102.jpg` | https://www.pexels.com/photo/cozy-hotel-room-with-twin-beds-and-decor-31767049/ |
+| `201.jpg` | https://www.pexels.com/photo/couch-and-double-bed-in-hotel-suite-18801079/ |
+| `202.jpg` | https://www.pexels.com/photo/beds-in-a-hotel-room-20666872/ |
+| `301.jpg` | https://www.pexels.com/photo/luxury-hotel-room-interior-in-dubai-34496715/ |
+
+Todas fueron recortadas a 1600×900 px (16:9) y optimizadas en calidad 82.
+Puedes reemplazarlas conservando el mismo nombre de archivo.
