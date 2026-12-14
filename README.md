@@ -7,14 +7,20 @@ habitaciones y la configuración del sitio.
 - **Backend:** FastAPI + SQLAlchemy + SQLite (PostgreSQL opcional).
 - **Frontend:** Vue 3 + Vite + Tailwind CSS 4 + SweetAlert2.
 
+## Acceso en línea (AWS)
+
+El proyecto se encuentra desplegado en una instancia EC2 de AWS (Ubuntu + PostgreSQL + Nginx) y es accesible públicamente desde cualquier dispositivo en:
+
+- **URL:** `http://77.113.247.9` *(usar `http://`, sin `https://`)*
+
+
 ## Estructura
 
 ```
 proyecto/
 ├── backend/          API FastAPI, base de datos e imágenes
 │   ├── db/hotel.db   Base SQLite con datos de demostración
-│   ├── static/       Logo e imágenes de habitaciones y galería
-│   └── seed_demo.py  Script para regenerar los datos de prueba
+│   └── static/       Logo e imágenes de habitaciones y galería
 └── frontend/         Aplicación Vue
 ```
 
@@ -82,12 +88,6 @@ Al iniciar sesión como administrador se abre directamente
 - Galería de ejemplo en `backend/static/images/gallery/`.
 - Configuración del sitio: nombre, contacto, horarios, menú, redes sociales y
   mapa de Google embebido.
-- Script idempotente para recrear todo lo anterior:
-
-```bash
-cd backend
-python seed_demo.py
-```
 
 ## Alcance actual
 
