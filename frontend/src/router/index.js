@@ -7,7 +7,6 @@ import AdminLayout from '../layouts/AdminLayout.vue';
 import HomeView from '../views/public/HomeView.vue';
 import RoomsPublicView from '../views/public/RoomsPublicView.vue';
 import RoomDetailView from '../views/public/RoomsDetailView.vue';
-import GalleryView from '../views/public/GalleryView.vue';
 import LoginView from '../views/auth/LoginView.vue';
 
 const routes = [
@@ -17,7 +16,6 @@ const routes = [
         component: PublicLayout,
         children: [
             { path: '', alias: 'home', name: 'home', component: HomeView },
-            { path: 'gallery', name: 'home-gallery', component: GalleryView },
             { path: 'rooms', name: 'rooms', component: RoomsPublicView },
             { path: 'rooms/:room_id', name: 'room-detail', component: RoomDetailView },
         ]

@@ -4,7 +4,7 @@ Aplicación web para la gestión de un hotel: sitio público con carrusel de
 habitaciones, autenticación de usuarios y panel administrativo para gestionar
 habitaciones y la configuración del sitio.
 
-- **Backend:** FastAPI + SQLAlchemy + SQLite (PostgreSQL opcional).
+- **Backend:** FastAPI + SQLAlchemy + PostgreSQL.
 - **Frontend:** Vue 3 + Vite + Tailwind CSS 4 + SweetAlert2.
 
 ## Acceso en línea (AWS)
@@ -18,8 +18,8 @@ El proyecto se encuentra desplegado en una instancia EC2 de AWS (Ubuntu + Postgr
 
 ```
 proyecto/
-├── backend/          API FastAPI, base de datos e imágenes
-│   ├── db/hotel.db   Base SQLite con datos de demostración
+├── backend/          API FastAPI, conexión PostgreSQL e imágenes
+│   ├── db/           Configuración de conexión y sesión SQLAlchemy
 │   └── static/       Logo e imágenes de habitaciones y galería
 └── frontend/         Aplicación Vue
 ```
@@ -28,6 +28,7 @@ proyecto/
 
 - Python 3.11 o superior
 - Node.js 22 o superior (incluye npm)
+- PostgreSQL (base de datos `dbhotel`)
 
 ## 1. Ejecutar el backend
 
@@ -47,12 +48,9 @@ uvicorn main:app --reload
 
 Queda disponible en `http://127.0.0.1:8000`.
 
-> No hace falta configurar nada: si no existe `backend/.env`, el proyecto usa
-> automáticamente la base SQLite incluida (`backend/db/hotel.db`) con las
-> habitaciones, usuarios, galería y configuración ya cargadas.
->
-> Para usar PostgreSQL, copia `backend/.env.example` como `backend/.env` y
-> ajusta `DATABASE_URL`.
+> Copia `backend/.env.example` como `backend/.env` y configura `DATABASE_URL`
+> apuntando a tu base de datos PostgreSQL (por ejemplo `dbhotel`) usando el
+> prefijo `postgresql+psycopg://...` (driver `psycopg` v3), junto con `SECRET_KEY`.
 
 ## 2. Ejecutar el frontend
 
@@ -95,21 +93,20 @@ Implementado:
 
 - Inicio público con carrusel automático, tarjetas de habitaciones y descuentos
   de temporada.
-- Registro, inicio de sesión y recuperación de contraseña.
+- Vistas públicas de catálogo de Habitaciones (`/rooms` con filtros y paginación)
+  y Detalle de habitación (`/rooms/:room_id`).
+- Registro, inicio de sesión y recuperación de contraseña (OAuth2 / JWT).
 - Panel administrativo: Dashboard, CRUD de habitaciones y configuración del
   sitio (incluye mapa, logo, menú y redes).
 - API REST del proyecto.
 
-Pendiente (se muestra como "Módulo en construcción" o vista provisional):
+Pendiente (se muestra como "Módulo en construcción" en el panel admin):
 
 - Administración de Galería, Usuarios y Reservas.
-- Vistas públicas de Habitaciones, Detalle de habitación y Galería.
 
 ## Notas
 
 - La recuperación de contraseña no envía correos: el enlace se imprime en la
   consola del backend.
-- Las fotografías de las habitaciones son de Pexels (licencia libre); los
-  créditos están en `backend/static/images/rooms/SOURCES.txt`.
 - El CORS del backend está configurado para `localhost` y `127.0.0.1` en los
   puertos 5173 y 5174.

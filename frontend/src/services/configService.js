@@ -5,7 +5,7 @@ export const fetchConfig = async () => {
     return response.data;
 }
 
-export const saveConfig = async () => {
+export const saveConfig = async (data) => {
     const response = await apiClient.put('/config', data);
     return response.data;
 }
